@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import java.time.Instant;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.Date;
 import java.util.List;
 @Service
@@ -38,7 +39,7 @@ public class TaskService {
         task.setTitle(requestDTO.getTitle());
         task.setDescription(requestDTO.getDescription());
         task.setPriority(requestDTO.getPriority());
-        task.setCreatedAt(LocalDate.now());
+        task.setCreatedAt(LocalDateTime.now());
         Task savedTask=taskRepo.save(task);
 
         return maptoResponseDTO(savedTask);

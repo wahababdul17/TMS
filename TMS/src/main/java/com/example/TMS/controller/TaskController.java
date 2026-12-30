@@ -3,6 +3,7 @@ package com.example.TMS.controller;
 import com.example.TMS.dto.RequestDTO;
 import com.example.TMS.dto.ResponceDTO;
 import com.example.TMS.entity.Task;
+import com.example.TMS.exception.InputNotMatch;
 import com.example.TMS.service.TaskService;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,7 +31,7 @@ public class TaskController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<ResponceDTO> createTask(@Valid @RequestBody RequestDTO requestDTO) {
+    public ResponseEntity<ResponceDTO> createTask(@Valid @RequestBody RequestDTO requestDTO) throws InputNotMatch {
         return ResponseEntity.status(HttpStatus.CREATED).body(taskService.create(requestDTO));
     }
 

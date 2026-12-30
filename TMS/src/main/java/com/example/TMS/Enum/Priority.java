@@ -5,5 +5,5 @@ import jakarta.persistence.Enumerated;
 
 
 public enum Priority {
-    LOW,MID,HIGH
+    LOW,MEDIUM,HIGH
 }

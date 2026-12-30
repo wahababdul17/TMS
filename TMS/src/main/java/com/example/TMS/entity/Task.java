@@ -4,6 +4,7 @@ import com.example.TMS.Enum.Priority;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "taskmng")
@@ -15,8 +16,8 @@ public class Task {
     private String description;
     @Enumerated(EnumType.STRING)
     private Priority priority;
-    private boolean completedAt;
-    private LocalDate createdAt;
+    private boolean completed=false;
+    private LocalDateTime createdAt;
 
     public Long getId() {
         return id;
@@ -50,19 +51,23 @@ public class Task {
         this.priority = priority;
     }
 
-    public boolean isCompletedAt() {
-        return completedAt;
+    public boolean isCompleted() {
+        return completed;
     }
 
-    public void setCompletedAt(boolean completedAt) {
-        this.completedAt = completedAt;
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
     }
 
-    public LocalDate getCreatedAt() {
+    public LocalDateTime getCreatedAt() {
         return createdAt;
     }
 
-    public void setCreatedAt(LocalDate createdAt) {
+    public void setCreatedAt(LocalDateTime createdAt) {
         this.createdAt = createdAt;
+    }
+
+    public void setCompletedAt(boolean b) {
+        this.completed = b;
     }
 }
